@@ -42,6 +42,7 @@ import { useWalletProviderInfo } from "../WalletProviders";
 import { useKeyboardShortcut } from "../../hooks/useKeyboardShortcut";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import { KeyboardShortcuts } from "../KeyboardShortcuts";
+import MobileBottomNav from "../MobileBottomNav";
 
 const DashboardLayout: React.FC = () => {
   const { t } = useTranslation();
@@ -248,11 +249,14 @@ const DashboardLayout: React.FC = () => {
             )}
           </div>
         </header>
-        <main id="main-content" className="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50 dark:bg-gray-900 transition-colors">
+        <main id="main-content" className="flex-1 overflow-y-auto p-4 md:p-8 pb-20 md:pb-8 bg-slate-50 dark:bg-gray-900 transition-colors">
           <LayoutErrorBoundary>
             <Outlet />
           </LayoutErrorBoundary>
         </main>
+        
+        {/* Mobile Bottom Navigation */}
+        <MobileBottomNav />
       </div>
 
       {/* Notification Center */}
